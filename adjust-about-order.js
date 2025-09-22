@@ -1,0 +1,11 @@
+﻿const fs = require("fs");
+const path = "app/page.js";
+let data = fs.readFileSync(path, "utf8");
+const mapTarget = '{projectDetails.map((project) => (';
+const mapReplacement = `{projectDetails.map((project, index) => {\n                const textOrder = index % 2 === 0 ? "lg:order-1" : "lg:order-2";\n                const imageOrder = index % 2 === 0 ? "lg:order-2" : "lg:order-1";\n                return (`;
+data = data.replace(mapTarget, mapReplacement);
+data = data.replace('              ))}', '              );\n              })}');
+data = data.replace('<div className="flex flex-col gap-6 lg:flex-row">', '<div className="flex flex-col gap-6 lg:flex-row lg:items-center">');
+data = data.replace('<div className="flex-1 space-y-6">', '<div className={`flex-1 space-y-6 order-2 ${textOrder}`}>');
+data = data.replace('<div className="flex-1 space-y-4">', '<div className={`flex-1 space-y-4 order-1 ${imageOrder}`}>');
+fs.writeFileSync(path, data, "utf8");
